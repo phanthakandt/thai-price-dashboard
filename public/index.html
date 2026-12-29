@@ -1498,7 +1498,7 @@ const GLOSSARY = [
   { id: 'fee', cat: 'trade', name: 'ค่าธรรมเนียมและภาษี', en: 'Fees & Tax', what: 'หุ้นไทยเสียค่าคอมมิชชันราว 0.1–0.25% ทั้งตอนซื้อและขาย ปันผลถูกหักภาษี 10%',
     high: '', low: '', tip: 'ซื้อขายบ่อย ค่าธรรมเนียมจะกินกำไรมาก ผลทดสอบย้อนหลังในเว็บนี้ยังไม่ได้หักค่าธรรมเนียม' },
   // ค่าในเว็บนี้
-  { id: 'sscore', cat: 'site', name: 'คะแนนระยะสั้น', en: '1–3 เดือน', what: 'คะแนน 0–100 จากแนวโน้มราคา (40) โมเมนตัม (25) ความแข็งแรงเทียบตลาด (20) และปริมาณซื้อขาย (15)',
+  { id: 'sscore', cat: 'site', name: 'คะแนนระยะสั้น', en: '1–3 เดือน', what: 'คะแนน 0–100 จากแนวโน้มราคา (40) โมเมนตัม (25) ความแข็งแรงเทียบตลาด (20) และปริมาณซื้อขาย (15) ถ้าไม่มีผลเทียบตลาด จะคิดจากส่วนที่เหลือเป็นฐาน 100',
     high: '65 ขึ้นไป แนวโน้มและแรงซื้อดี', low: 'ต่ำกว่า 45 แนวโน้มอ่อน', tip: 'ผลทดสอบย้อนหลังพบว่าคะแนนนี้ทำนายเดือนหน้าได้ไม่ดีกว่าการสุ่ม ใช้บอกสภาพตอนนี้ได้ แต่อย่าใช้เป็นเหตุผลหลักในการซื้อ' },
   { id: 'lscore', cat: 'site', name: 'คะแนนระยะยาว', en: '1 ปีขึ้นไป', what: 'คะแนน 0–100 จากราคาถูกแพงเทียบกลุ่ม (30) คุณภาพ เช่น ROE กำไร หนี้ (30) การเติบโต (25) และปันผล (15)',
     high: '65 ขึ้นไป พื้นฐานดีและราคาสมเหตุสมผล', low: 'ต่ำกว่า 45 พื้นฐานหรือราคายังไม่จูงใจ', tip: 'ทดสอบย้อนหลังไม่ได้ เพราะไม่มีงบการเงินในอดีตทุกช่วง ใช้ประกอบการตัดสินใจเท่านั้น' },
@@ -1733,7 +1733,7 @@ async function renderStockCard(sym) {
       <div class="muted" style="font-size:12px">${esc(SECTOR_TH[p.sector] || p.sector || '')}${p.industry ? ' · ' + esc(p.industry) : ''}${p.cap ? ' · มูลค่าตลาด ' + bigNum(p.cap) + (cur === 'USD' ? ' $' : ' บาท') : ''}</div></div>
       <div class="px"><b>${money(d.price, cur)}</b><div>${pctS(d.chg, 2)} วันนี้</div></div><button class="w-x" data-rm="${esc(d.s)}" aria-label="เลิกจับตา ${esc(symShort(d.s))}">×</button></div>
     <div class="verdict ${vc}">${vt}</div>
-    <div class="meters">${meter(lk('ระยะสั้น (1–3 เดือน)', 'sscore'), a.short.score, sLbl)}${meter(lk('ระยะยาว (1 ปีขึ้นไป)', 'lscore'), a.long?.score ?? null, lLbl)}</div>
+    <div class="meters">${meter(lk('ระยะสั้น (1–3 เดือน)', 'sscore'), a.short.score, sLbl)}${meter(lk('ระยะยาว (1 ปีขึ้นไป)', 'lscore'), a.long?.score ?? null, lLbl)}</div>${sMissTag(a.short.missing)}
     ${compactLine(d, a, cur)}
     <button class="tab w-more" type="button" data-wopen="${esc(d.s)}" aria-expanded="${W.open.has(d.s)}">${W.open.has(d.s) ? 'ย่อ ▴' : 'ดูรายละเอียด ▾'}</button>
     <div class="w-detail">
@@ -1756,18 +1756,26 @@ async function renderStockCard(sym) {
   ], { height: 170, xLabel: thMonth, label: `ราคา ${symShort(d.s)} 1 ปี` });
 }
 
+// "✓ ถึงแล้ว" ใช้เฉพาะโซนที่มาจากมูลค่าประเมิน และหุ้นไม่มีสัญญาณเตือนร้ายแรง
+const zoneHit = (status) => ['inside', 'below'].includes(status);
+const zoneOk = (status, basis, verdict) => zoneHit(status) && basis === 'value' && verdict !== 'caution';
+const zoneNote = (status, basis, verdict) => zoneOk(status, basis, verdict) ? ' <span class="up">✓ ถึงแล้ว</span>'
+  : zoneHit(status) ? ` <span class="muted">(${basis === 'value' ? 'ถึงโซน แต่มีสัญญาณเตือน' : 'ใกล้แนวรับ ไม่ใช่มูลค่า'})</span>` : '';
+const sMissTag = (m) => m?.includes('relative') ? '<div class="muted" style="font-size:11.5px">ข้อมูลไม่ครบ: ไม่มีผลเทียบตลาด</div>' : '';
 // ราคาที่น่าเข้าซื้อ: ระยะยาวจากมูลค่าประเมิน ระยะสั้นจากแนวรับ/แนวต้าน
 function buyHtml(d, a, cur) {
   const e = a.entry; if (!e) return '';
   const px = d.price, pc = (v) => `${v >= 0 ? '+' : '−'}${fmt(Math.abs(v * 100), 1)}%`;
   const L = e.long, S = e.short, fv = a.fair, bt = W.sum?.backtest?.entry;
-  let longHtml = '<span class="muted">ข้อมูลไม่พอประเมิน</span>';
+  let longHtml = `<span class="muted">${fv?.reason === 'loss' ? 'บริษัทขาดทุน จึงไม่ประเมินมูลค่า' : 'ข้อมูลไม่พอประเมิน'}</span>`;
   if (L) {
-    const st = L.status === 'below' ? `<span class="up">ราคาตอนนี้ต่ำกว่าโซนแล้ว</span> ถูกกว่ามูลค่าประเมินเกิน 20% ควรเช็กก่อนว่ามีข่าวร้ายหรือกำไรกำลังจะลดหรือไม่`
+    const st = L.basis === 'support' ? (zoneHit(L.status) ? 'ราคาตอนนี้อยู่ใกล้แนวรับ แต่บอกไม่ได้ว่าถูกหรือแพง' : `ต้องลงอีก ${fmt(L.gap / (1 + L.gap) * 100, 1)}% จึงถึงแนวรับ`)
+      : zoneHit(L.status) && a.verdict === 'caution' ? 'ราคาถึงโซนแล้ว แต่หุ้นมีสัญญาณเตือน ควรอ่านข้อ "ต้องระวัง" ก่อน'
+      : L.status === 'below' ? `<span class="up">ราคาตอนนี้ต่ำกว่าโซนแล้ว</span> ถูกกว่ามูลค่าประเมินเกิน 20% ควรเช็กก่อนว่ามีข่าวร้ายหรือกำไรกำลังจะลดหรือไม่`
       : L.status === 'inside' ? '<span class="up">ราคาตอนนี้อยู่ในโซนแล้ว</span> ทยอยซื้อได้ ไม่ควรซื้อทีเดียวหมด'
       : `ยังสูงกว่าโซน ต้องลงอีก ${fmt(L.gap / (1 + L.gap) * 100, 1)}% จึงถึงราคาบนของโซน`;
     longHtml = `<div class="big">${money(L.lo, cur)} – ${money(L.hi, cur)}</div>
-      <div>${L.basis === 'value' ? `ต่ำกว่ามูลค่าที่ประเมินได้ (${money(L.fair, cur)}, ${pc(L.upside)} จากราคาตอนนี้) 10–20% เพื่อเผื่อการประเมินผิด` : 'ไม่มีข้อมูลกำไรพอประเมินมูลค่า จึงใช้แนวรับหลัก (เส้นค่าเฉลี่ย 200 วัน หรือจุดต่ำเดิม) แทน'}</div>
+      <div>${L.basis === 'value' ? `ต่ำกว่ามูลค่าที่ประเมินได้ (${money(L.fair, cur)}, ${pc(L.upside)} จากราคาตอนนี้) 10–20% เพื่อเผื่อการประเมินผิด` : '<b>เป็นแนวรับ ไม่ใช่มูลค่า</b> เพราะมีวิธีประเมินที่ใช้ได้ไม่ถึง 2 วิธี จึงใช้แนวรับหลัก (เส้นค่าเฉลี่ย 200 วัน หรือจุดต่ำเดิม) แทน'}</div>
       <div style="margin-top:2px">${st}</div>
       ${fv?.methods?.length ? `<details class="more" style="margin-top:4px"><summary>ประเมินมูลค่าจาก ${fv.methods.length} วิธี</summary><ul style="margin:4px 0 0;padding-left:18px">${fv.methods.map((m) => `<li>${esc(m.name)}: ${money(m.value, cur)}${m.value < px * 0.4 || m.value > px * 2.5 ? ' <span class="muted">(ห่างจากราคาตลาดมากผิดปกติ ไม่นำมาใช้)</span>' : ''}</li>`).join('')}</ul></details>` : ''}`;
   }
@@ -1791,7 +1799,8 @@ function buyHtml(d, a, cur) {
 function compactLine(d, a, cur) {
   const L = a.entry?.long, S = a.entry?.short, top = a.flags.find((f) => f.level === 'high') || a.flags[0];
   const parts = [];
-  if (L) parts.push(`ซื้อระยะยาว <b>${money(L.lo, cur)}–${money(L.hi, cur)}</b>${['inside', 'below'].includes(L.status) ? ' <span class="up">✓ ถึงแล้ว</span>' : ` <span class="muted">(ต้องลงอีก ${fmt(L.gap / (1 + L.gap) * 100, 0)}%)</span>`}`);
+  if (L) parts.push(`${L.basis === 'value' ? 'ซื้อระยะยาว' : 'แนวรับหลัก'} <b>${money(L.lo, cur)}–${money(L.hi, cur)}</b>${zoneHit(L.status) ? zoneNote(L.status, L.basis, a.verdict) : ` <span class="muted">(ต้องลงอีก ${fmt(L.gap / (1 + L.gap) * 100, 0)}%)</span>`}`);
+  else if (a.fair?.reason === 'loss') parts.push('<span class="muted">บริษัทขาดทุน จึงไม่ประเมินมูลค่า</span>');
   if (S) parts.push(`ระยะสั้น ซื้อ ${money(S.entry, cur)} · ตัด <span class="down">${money(S.stop, cur)}</span> · เป้า <span class="up">${money(S.target, cur)}</span>${S.worth ? '' : ' <span class="muted">(ยังไม่คุ้ม)</span>'}`);
   return `<div class="w-compact" style="font-size:13px;margin-top:6px">${parts.map((x) => `<div>${x}</div>`).join('')}${top ? `<div class="down" style="margin-top:2px">⚠ ${esc(top.text)}${a.flags.length > 1 ? ` <span class="muted">และอีก ${a.flags.length - 1} ข้อ</span>` : ''}</div>` : ''}</div>`;
 }
@@ -1805,7 +1814,7 @@ document.addEventListener('click', (e) => {
 function renderScan() {
   const el = $('#wScan'); if (!el || !W.sum) return;
   const F = { long: ['น่าสนใจระยะยาว', (x) => ['long', 'both'].includes(x.v)], short: ['น่าสนใจระยะสั้น', (x) => ['short', 'both'].includes(x.v)],
-    zone: ['อยู่ในโซนซื้อระยะยาว', (x) => x.zoneBasis === 'value' && ['inside', 'below'].includes(x.zone) && x.v !== 'caution'],
+    zone: ['อยู่ในโซนซื้อระยะยาว', (x) => zoneOk(x.zone, x.zoneBasis, x.v)],
     caution: ['ควรระวัง', (x) => x.v === 'caution'], fall: ['กำลังลง', (x) => x.fall], all: ['ทั้งหมด', () => true] };
   const M = { all: 'ทุกตลาด', TH: 'หุ้นไทย', US: 'ต่างประเทศ' };
   const sortK = { long: (x) => -(x.ls ?? -1), short: (x) => -x.ss, zone: (x) => (x.fair ? x.px / x.fair : 9), caution: (x) => (x.ls ?? 50) + x.ss, fall: (x) => x.r1m, all: (x) => -(x.cap ?? 0) };
@@ -1817,13 +1826,13 @@ function renderScan() {
     <div class="w-filter">${Object.entries(M).map(([k, n]) => `<button class="tab${W.market === k ? ' on' : ''}" data-wm="${k}">${n}</button>`).join('')}</div>
     <table class="scan" style="margin-top:10px"><tr><th>หุ้น</th><th>ราคา</th><th>1 เดือน</th><th>สั้น</th><th>ยาว</th><th class="hide-sm">ซื้อระยะยาวที่</th><th class="hide-sm">ผลวิเคราะห์ / ข้อควรระวัง</th><th></th></tr>
       ${rows.map((x) => `<tr><td><b>${esc(symShort(x.s))}</b><div class="muted" style="font-size:11.5px">${esc(SECTOR_TH[x.sec] || x.sec || '')}</div></td>
-        <td>${money(x.px, x.cur)}</td><td>${pctS(x.r1m)}</td><td><span class="sc ${scCls(x.ss)}">${x.ss}</span></td><td><span class="sc ${scCls(x.ls)}">${x.ls ?? '–'}</span></td>
-        <td class="hide-sm">${x.buyHi == null ? '–' : `≤ ${money(x.buyHi, x.cur)}${['inside', 'below'].includes(x.zone) ? ' <span class="up">✓ ถึงแล้ว</span>' : `<div class="muted" style="font-size:11.5px">ต้องลงอีก ${fmt((1 - x.buyHi / x.px) * 100, 0)}%</div>`}`}</td>
+        <td>${money(x.px, x.cur)}</td><td>${pctS(x.r1m)}</td><td><span class="sc ${scCls(x.ss)}">${x.ss}</span>${x.sMiss?.length ? '<span class="muted" title="ข้อมูลไม่ครบ: ไม่มีผลเทียบตลาด">*</span>' : ''}</td><td><span class="sc ${scCls(x.ls)}">${x.ls ?? '–'}</span></td>
+        <td class="hide-sm">${x.buyHi == null ? (x.fairWhy === 'loss' ? '<span class="muted">ขาดทุน ไม่ประเมิน</span>' : '–') : `${x.zoneBasis === 'value' ? '' : 'แนวรับ '}≤ ${money(x.buyHi, x.cur)}${zoneHit(x.zone) ? zoneNote(x.zone, x.zoneBasis, x.v) : `<div class="muted" style="font-size:11.5px">ต้องลงอีก ${fmt((1 - x.buyHi / x.px) * 100, 0)}%</div>`}`}</td>
         <td class="hide-sm">${VERDICT[x.v][0]}${x.flTop ? `<div class="muted" style="font-size:12px">⚠ ${esc(x.flTop)}</div>` : ''}</td>
         <td>${watched.has(x.s) ? '<span class="muted">✓</span>' : `<button class="add" data-wadd="${esc(x.s)}" aria-label="จับตา ${esc(symShort(x.s))}">+</button>`}</td></tr>`).join('') || '<tr><td colspan="8" class="muted">ไม่มีหุ้นในกลุ่มนี้</td></tr>'}
     </table>
     ${total > 15 ? `<button class="tab" style="margin-top:8px" data-wmore="1">${W.more ? 'แสดงน้อยลง' : `ดูทั้งหมด ${total} ตัว`}</button>` : ''}
-    <div class="explain">คะแนน 65 ขึ้นไปถือว่าน่าสนใจ ต่ำกว่า 45 ถือว่าอ่อน "ควรระวัง" คือมีสัญญาณเสี่ยงสูง เช่น ขาดทุน ราคาร่วงหนักจากจุดสูงสุด หรือคะแนนต่ำทั้งสองด้าน
+    <div class="explain">เครื่องหมาย * หลังคะแนนสั้น คือข้อมูลไม่ครบ ไม่มีผลเทียบตลาด คะแนน 65 ขึ้นไปถือว่าน่าสนใจ ต่ำกว่า 45 ถือว่าอ่อน "ควรระวัง" คือมีสัญญาณเสี่ยงสูง เช่น ขาดทุน ราคาร่วงหนักจากจุดสูงสุด หรือคะแนนต่ำทั้งสองด้าน
       กด + เพื่อเพิ่มเข้ารายการจับตา</div>`;
 }
 // ผลทดสอบย้อนหลังของคะแนนระยะสั้น สรุปสั้นๆ ให้เห็นในหน้าจับตาด้วย
@@ -1915,7 +1924,7 @@ function watchSummary() {
   const el = $('#sum-watch'); if (!el || !W.sum) return;
   const syms = wSyms().filter((s) => W.by[s]);
   el.innerHTML = syms.length ? `<ul class="sum-list">${syms.map((s) => { const x = W.by[s];
-    return `<li><span class="tag">${esc(symShort(s))}</span>${money(x.px, x.cur)} ${pctS(x.chg, 2)} · <b class="${['both', 'long', 'short'].includes(x.v) ? 'up' : x.v === 'caution' ? 'down' : ''}">${VERDICT[x.v][0]}</b>${x.buyHi != null ? ` · ซื้อระยะยาว ≤ ${money(x.buyHi, x.cur)}${['inside', 'below'].includes(x.zone) ? ' <span class="up">✓ ถึงแล้ว</span>' : ''}` : ''}</li>`; }).join('')}</ul><div class="sum-hint">กดหัวข้อเพื่อดูรายละเอียดและเพิ่ม/ลบหุ้น</div>`
+    return `<li><span class="tag">${esc(symShort(s))}</span>${money(x.px, x.cur)} ${pctS(x.chg, 2)} · <b class="${['both', 'long', 'short'].includes(x.v) ? 'up' : x.v === 'caution' ? 'down' : ''}">${VERDICT[x.v][0]}</b>${x.buyHi != null ? ` · ${x.zoneBasis === 'value' ? 'ซื้อระยะยาว' : 'แนวรับหลัก'} ≤ ${money(x.buyHi, x.cur)}${zoneNote(x.zone, x.zoneBasis, x.v)}` : ''}</li>`; }).join('')}</ul><div class="sum-hint">กดหัวข้อเพื่อดูรายละเอียดและเพิ่ม/ลบหุ้น</div>`
     : '<div class="muted">ยังไม่มีหุ้นที่จับตา กดหัวข้อเพื่อเพิ่ม</div>';
 }
 document.addEventListener('click', (e) => {

@@ -6,7 +6,7 @@ import { mkdirSync, cpSync, writeFileSync, readFileSync, existsSync } from 'node
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHistory } from '../lib/history.js';
-import { createBuilder } from '../lib/build.js';
+import { createBuilder, loadSetSeed, mergeByDate } from '../lib/build.js';
 import { buildStocks } from '../lib/stock-data.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -71,7 +71,7 @@ writeFileSync(path.join(OUT, '.nojekyll'), '');
   const stockCache = MOCK ? {} : (await loadPrev('stock-cache.json')) || {};
   const DEFAULT_WATCH = ['PTT.BK', 'CPALL.BK', 'DELTA.BK', 'KBANK.BK', 'AOT.BK', 'ADVANC.BK', 'NVDA', 'AAPL'];
   try {
-    const st = await buildStocks({ S, cache: stockCache, extra: wl.extra || [], priority: DEFAULT_WATCH, mock: MOCK });
+    const st = await buildStocks({ S, cache: stockCache, extra: wl.extra || [], priority: DEFAULT_WATCH, mock: MOCK, setHistory: MOCK ? [] : mergeByDate(loadSetSeed(), history.get().set) });
     st.summary.defaults = DEFAULT_WATCH;
     mkdirSync(path.join(OUT, 'stocks'), { recursive: true });
     for (const [sym, d] of Object.entries(st.details)) writeFileSync(path.join(OUT, 'stocks', sym.replace(/[^A-Za-z0-9.-]/g, '_') + '.json'), JSON.stringify(d));

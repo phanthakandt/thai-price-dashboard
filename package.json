@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "mock": "MOCK=1 node server.js"
+    "mock": "MOCK=1 node server.js",
+    "test": "node --test"
   }
 }
