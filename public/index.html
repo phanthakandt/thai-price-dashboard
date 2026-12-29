@@ -114,8 +114,8 @@
   .topnav { position: sticky; top: 0; z-index: 5; display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; margin: -4px 0 12px;
     background: var(--bg); border-bottom: 1px solid var(--border); scrollbar-width: none; }
   .topnav::-webkit-scrollbar { display: none; }
-  .topnav a { flex: 0 0 auto; padding: 5px 12px; border-radius: 999px; color: var(--text-secondary); text-decoration: none; font-size: 13px; border: 1px solid transparent; }
-  .topnav a:hover, .topnav a.on { border-color: var(--border); color: var(--text-primary); background: var(--surface-1); }
+  .topnav a { flex: 0 0 auto; padding: 6px 14px; border-radius: 999px; color: var(--text-secondary); text-decoration: none; font-size: 14px; border: 1px solid transparent; }
+  .topnav a:hover { border-color: var(--border); color: var(--text-primary); background: var(--surface-1); }
   .section-title { margin-top: 18px; padding-top: 6px; border-top: 2px solid var(--text-primary); }
   .wallet-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
   .wallet-in label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-secondary); }
@@ -170,7 +170,7 @@
     .span-5, .span-7 { grid-column: span 12; }
     .stats { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
   }
-  .cheer { margin-top: 28px; text-align: center; }
+  .cheer { text-align: center; }
   .cheer h2 { font-size: 16px; margin: 0 0 4px; }
   .cheer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   .cheer-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; border-radius: 14px; display: block; background: var(--grid); }
@@ -181,8 +181,8 @@
   .cheer-item { position: relative; }
   .cheer:focus { outline: none; }
   .topnav a.nav-cheer { color: #d6336c; font-weight: 600; }
-  .topnav a.nav-cheer:hover, .topnav a.nav-cheer.on { border-color: #f5a3c0; background: #fff0f5; color: #c2255c; }
-  @media (prefers-color-scheme: dark) { .topnav a.nav-cheer { color: #f783ac; } .topnav a.nav-cheer:hover, .topnav a.nav-cheer.on { background: #3a1f2b; border-color: #a34a6c; color: #faa2c1; } }
+  .topnav a.nav-cheer:hover, .topnav a.nav-cheer[aria-selected="true"] { border-color: #f5a3c0; background: #fff0f5; color: #c2255c; }
+  @media (prefers-color-scheme: dark) { .topnav a.nav-cheer { color: #f783ac; } .topnav a.nav-cheer:hover, .topnav a.nav-cheer[aria-selected="true"] { background: #3a1f2b; border-color: #a34a6c; color: #faa2c1; } }
   .cheer.glow { animation: cheer-glow 1.8s ease-out; }
   @keyframes cheer-glow { 0% { box-shadow: 0 0 0 0 rgba(240,101,149,.0); } 25% { box-shadow: 0 0 0 6px rgba(240,101,149,.45), 0 0 28px rgba(240,101,149,.35); } 100% { box-shadow: 0 0 0 0 rgba(240,101,149,0); } }
   @media (prefers-reduced-motion: reduce) { .cheer.glow { animation-duration: .6s; } }
@@ -298,25 +298,17 @@
     .pc, .meters { grid-template-columns: 1fr; }
     .w-head h2 { font-size: 16px; }
   }
-  /* ---------- หมวดหุบ/กาง ---------- */
-  .section > .grid.sec-body { margin-top: 0; }
-  .section.collapsed > .sec-body { display: none; }
-  .section:not(.collapsed) > .sec-sum { display: none; }
-  .sec-toggle { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; }
-  .sec-toggle:focus-visible { outline: 2px solid var(--series-1); outline-offset: 3px; border-radius: 4px; }
-  .sec-toggle h2 { margin: 0; }
-  .sec-toggle .chev { margin-left: auto; font-size: 18px; color: var(--text-muted); transition: transform .2s; }
-  .section.collapsed .chev { transform: rotate(-90deg); }
-  .sec-sum { margin: 8px 0 4px; padding: 10px 14px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; cursor: pointer; }
+  /* ---------- แท็บเนื้อหา ---------- */
+  [data-panel][hidden] { display: none; }
+  .topnav a[aria-selected="true"] { background: var(--text-primary); border-color: var(--text-primary); color: var(--bg); font-weight: 600; }
+  .topnav a:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+  .section-title:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+  .ov .card-head a { font-size: 13px; white-space: nowrap; }
   .sum-list { list-style: none; margin: 0; padding: 0; font-size: 14px; }
   .sum-list li { padding: 4px 0; line-height: 1.55; }
   .sum-list li > .tag, .sum-list li > .si { margin-right: 5px; }
   .sum-list .tag { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--grid); color: var(--text-secondary); white-space: nowrap; }
   .sum-list .si { font-size: 11px; color: var(--text-muted); } .sum-list .si.up { color: var(--good); } .sum-list .si.down { color: var(--critical); }
-  .sum-hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
-  .section { display: block; }
-  .section > .sec-body { margin-top: 12px; }
-  .nav-btn { flex: none; font-size: 13px; padding: 4px 12px; border-radius: 999px; margin-left: 4px; }
   .w-more { margin-top: 8px; font-size: 13px; }
   .w-card.compact .w-detail { display: none; }
   .nong-tabs { display: flex; gap: 6px; padding: 8px 14px 0; }
@@ -342,17 +334,23 @@
   <header>
     <div>
       <h1>ราคาวันนี้ — ไทยเทียบโลก</h1>
-      <div class="sub">ทอง · น้ำมัน · ค่าเงิน · หุ้น · เงินเฟ้อ · การว่างงาน · อาชีพ ไทยเทียบโลก</div>
+      <div class="sub">หุ้น · ทอง · น้ำมัน · ค่าเงิน · เงินเฟ้อ · การว่างงาน · อาชีพ ไทยเทียบโลก</div>
     </div>
     <div class="refresh-box"><span class="muted" id="updated"></span> <button id="refresh" type="button">อัปเดต</button>
       <div class="muted" id="refreshMsg" role="status" aria-live="polite"></div></div>
   </header>
-  <nav class="topnav" aria-label="หมวด">
-    <a href="#top">สรุป</a><a href="#wallet">กระเป๋าเงิน</a><a href="#cost">ค่าครองชีพ</a><a href="#invest">เงินออม/ลงทุน</a><a href="#bonds">ตราสารหนี้</a><a href="#watch">จับตาหุ้น</a><a href="#work">งาน</a><a href="#macro">เศรษฐกิจ</a><a href="#accuracy">ความแม่น</a><a href="#cheer" class="nav-cheer">💕 เติม cici</a>
-    <button id="colAll" class="nav-btn" type="button" data-mode="open">กางทุกหมวด</button>
+  <nav class="topnav" role="tablist" aria-label="เลือกเนื้อหา">
+    <a href="#stocks" role="tab" id="t-stocks" aria-controls="tab-stocks" aria-selected="true">📈 หุ้น</a>
+    <a href="#today" role="tab" id="t-today" aria-controls="tab-today" aria-selected="false">สรุปวันนี้</a>
+    <a href="#invest" role="tab" id="t-invest" aria-controls="tab-invest" aria-selected="false">ทอง/ค่าเงิน/บอนด์</a>
+    <a href="#cost" role="tab" id="t-cost" aria-controls="tab-cost" aria-selected="false">ค่าครองชีพ</a>
+    <a href="#econ" role="tab" id="t-econ" aria-controls="tab-econ" aria-selected="false">เศรษฐกิจ/งาน</a>
+    <a href="#accuracy" role="tab" id="t-accuracy" aria-controls="tab-accuracy" aria-selected="false">ความแม่น</a>
+    <a href="#cheer" role="tab" id="t-cheer" aria-controls="tab-cheer" aria-selected="false" class="nav-cheer">💕 เติม cici</a>
   </nav>
   <div id="banner"></div>
-  <main class="grid" id="app"><div class="card span-12">กำลังโหลดข้อมูล…</div></main>
+  <main id="app"><div class="card span-12">กำลังโหลดข้อมูล…</div></main>
+  <div id="tab-cheer" data-panel="cheer" role="tabpanel" aria-labelledby="t-cheer" hidden>
   <section class="card cheer" id="cheer" tabindex="-1" aria-label="กำลังใจ">
     <h2>กำลังใจประจำวัน 💪</h2>
     <div class="muted">ตลาดจะขึ้นหรือลง วันนี้ก็สู้ต่อนะ — สวีรั่วฮาน</div>
@@ -363,6 +361,7 @@
     </div>
     <button class="nong-back" id="nongBack" hidden>👋 เรียกน้องกลับมาชวนดูข่าว</button>
   </section>
+  </div>
   <footer>
     แหล่งข้อมูล: สนพ. (โครงสร้างราคาน้ำมัน) · สมาคมค้าทองคำ · gold-api.com · บางจาก · ตลาดหลักทรัพย์ฯ · Yahoo Finance (ราคาดีเลย์) · Frankfurter · World Bank · ILOSTAT · IMF · ThaiBMA · กกพ. · Google News
     — ใช้ประกอบการติดตามเท่านั้น ไม่ใช่คำแนะนำการลงทุน
@@ -397,7 +396,7 @@ const charts = [];
 function lineChart(el, series, opt = {}) {
   if (!el) return;
   const draw = () => drawLine(el, series, opt);
-  charts.push(draw);
+  draw.el = el; charts.push(draw);
   draw();
   // วาดใหม่เมื่อกล่องกราฟเปลี่ยนขนาด (หมุนจอ, iPad Split View, ย่อขยายหน้าต่าง)
   if ('ResizeObserver' in window) {
@@ -521,7 +520,7 @@ function barChart(el, points, opt = {}) {
       `<text x="${m.l + i * bw + bw / 2}" y="${H - 6}" font-size="11" fill="${css('--text-muted')}" text-anchor="${['start', 'middle', 'end'][k]}">${opt.xLabel ? opt.xLabel(points[i].date) : points[i].date}</text>`).join('');
     el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(opt.label || '')}">${grid}<g class="bars">${bars}</g>${xt}</svg>`;
   };
-  charts.push(draw); draw();
+  draw.el = el; charts.push(draw); draw();
   if ('ResizeObserver' in window) {
     el._ro?.disconnect();
     let lastW = el.clientWidth, t;
@@ -706,7 +705,7 @@ function oilCard(o) {
 function fxCard(fx) {
   const r = fx.rates || {};
   const tiles = [['USD', 'ดอลลาร์สหรัฐ'], ['EUR', 'ยูโร'], ['GBP', 'ปอนด์'], ['CNY', 'หยวน'], ['JPY100', '100 เยน']];
-  return `<section class="card span-5">
+  return `<section class="card span-12">
     <div class="card-head"><h2>ค่าเงินบาท</h2><span class="muted">อัตราอ้างอิง ${esc(fx.date || '')}</span></div>
     ${errBox(fx.status)}
     <table><tr><th>สกุลเงิน</th><th>บาท</th></tr>
@@ -718,7 +717,7 @@ function fxCard(fx) {
 }
 
 function stockCard(stocks) {
-  return `<section class="card span-7">
+  return `<section class="card span-12">
     <div class="card-head"><h2>ตลาดหุ้น ไทยเทียบโลก</h2><span class="muted">Yahoo Finance · ดีเลย์</span></div>
     ${stocks.map((s) => s.status?.ok ? errBox(s.status) : `<div class="err">${esc(s.name)}: ${esc(s.status?.error)}</div>`).join('')}
     <table>
@@ -1158,6 +1157,9 @@ function sectorsCard(sx) {
 
 // ---------- โหลดข้อมูลและวาดหน้า ----------
 let lastGenerated = null;
+const TABS = ['stocks', 'today', 'invest', 'cost', 'econ', 'accuracy', 'cheer'];
+const TAB_ALIAS = { top: 'today' };
+let curTab = 'stocks', firstLoad = true;
 const timeTh = (t) => new Date(t).toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
 function showAge() {
   if (!lastGenerated) return;
@@ -1185,52 +1187,53 @@ async function load(manual = false) {
         ? `เป็นข้อมูลล่าสุดแล้ว · รอบถัดไปราว ${timeTh(Math.max(next, Date.now() + 60000))} น. · ราคาทองโลกอัปเดตสดแล้ว`
         : `<span class="up">ได้ข้อมูลใหม่แล้ว</span>`;
     }
-    charts.length = 0;
+    // หุ้นที่จับตาไม่ต้องวาดใหม่ทุกรอบ (กันหน้าเลื่อนและช่องค้นหาถูกล้าง) loadWatch จะวาดใหม่เมื่อมีข้อมูลชุดใหม่
+    const keep = ['watchRoot', 'watchBt'].map((id) => document.getElementById(id)).filter((el) => el && W.sum);
+    charts.splice(0, charts.length, ...charts.filter((c) => keep.some((k) => k.contains(c.el))));
     const R = (k) => (d.forecast?.ranges || []).find((r) => r.key === k);
-    // แต่ละหมวดหุบได้: ตอนหุบเห็นสรุปสั้นๆ ตอนกางเห็นเนื้อหาเต็ม (จำสถานะไว้ในเครื่อง)
-    let opened = false;
-    const sec = (id, title, sub) => {
-      const col = secCollapsed(id), head = `${opened ? '</div></div>' : ''}<div class="section span-12${col ? ' collapsed' : ''}" data-sec="${id}">
-        <div class="section-title" id="${id}"><button class="sec-toggle" type="button" aria-expanded="${!col}" aria-controls="body-${id}" data-sectoggle="${id}">
-          <h2>${title}</h2><span class="chev" aria-hidden="true">▾</span></button>${sub ? `<div class="sub">${sub}</div>` : ''}</div>
-        <div class="sec-sum" id="sum-${id}">${secSummary(id, d)}</div>
-        <div class="grid sec-body" id="body-${id}">`;
-      opened = true; return head;
-    };
-    $('#app').innerHTML = walletCard() +
-      sec('cost', 'ค่าครองชีพ', 'น้ำมัน แก๊สหุงต้ม ค่าไฟ และเงินเฟ้อ: ตอนนี้เป็นอย่างไร สัญญาณบอกอะไร และข้างหน้าน่าจะเป็นอย่างไร') +
-      d.oil.signals.map(signalOilCard).join('') + oilForecastCard(d.forecast) +
-      oilCard(d.oil) + energyCard(d.energy) +
-      rangeCard(R('brent')) + inflationCard(d.inflation, 6) +
-      newsCard(d.news, ['oil'], 'ข่าวน้ำมันและพลังงาน') +
+    // แต่ละแท็บเป็นหนึ่ง panel แสดงทีละแท็บ (ดู showTab)
+    const panel = (id, html) => `<div class="grid" id="tab-${id}" data-panel="${id}" role="tabpanel" aria-labelledby="t-${id}"${id === curTab ? '' : ' hidden'}>${html}</div>`;
+    const head = (id, title, sub) => `<div class="section-title span-12" id="${id}"><h2>${title}</h2>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
+    const ov = (href, title, id) => `<section class="card span-6 ov"><div class="card-head"><h2>${title}</h2><a href="#${href}">ดูทั้งหมด →</a></div><div id="sum-${id}">${secSummary(id, d) || '<div class="muted">ยังไม่มีข้อมูล</div>'}</div></section>`;
+    $('#app').innerHTML =
+      panel('stocks',
+        head('watch', 'จับตาหุ้น', 'เลือกหุ้นที่สนใจ ระบบวิเคราะห์แนวโน้ม พื้นฐาน และความเสี่ยงให้') +
+        '<div class="span-12 grid" id="watchRoot"><div class="card span-12 muted">กำลังโหลดข้อมูลหุ้น…</div></div>' +
+        head('market', 'ภาพรวมตลาดหุ้น', 'บรรยากาศตลาด ดัชนีไทยเทียบโลก และกลุ่มธุรกิจที่กำลังไปได้ดีหรือซบเซา') +
+        signalMarketCard(d) + rangeCard(R('set')) + stockCard(d.stocks) + sectorsCard(d.sectors) +
+        newsCard(d.news, ['stock'], 'ข่าวหุ้น') +
+        '<div class="span-12 grid" id="watchBt"></div>') +
+      panel('today',
+        ov('watch', 'หุ้นที่จับตา', 'watch') + ov('market', 'ตลาดหุ้น', 'market') +
+        ov('invest', 'ทอง ค่าเงิน และตราสารหนี้', 'invest') + ov('cost', 'ค่าครองชีพ', 'cost') +
+        ov('macro', 'เศรษฐกิจ', 'macro') + ov('work', 'งานและรายได้', 'work')) +
+      panel('invest',
+        signalGoldCard(d.gold) + goldCard(d.gold) + rangeCard(R('gold')) + rangeCard(R('usdthb')) + fxCard(d.fx) +
+        bondCard(d.bonds) + bondSpreadCard(d.bonds) + rangeCard(R('th10y')) +
+        newsCard(d.news, ['gold', 'fx'], 'ข่าวทองและค่าเงิน')) +
+      panel('cost',
+        walletCard() + d.oil.signals.map(signalOilCard).join('') + oilForecastCard(d.forecast) +
+        oilCard(d.oil) + energyCard(d.energy) + rangeCard(R('brent')) + inflationCard(d.inflation, 6) +
+        newsCard(d.news, ['oil'], 'ข่าวน้ำมันและพลังงาน') +
       `<div class="card span-12 explain" style="margin:0">
         <b>ข้อควรรู้เรื่องการประมาณราคาน้ำมัน</b> ข้อมูล สนพ. แสดงว่าค่าการตลาดของไทยแทบคงที่ เมื่อราคาเนื้อน้ำมัน (อิงตลาดสิงคโปร์) ขยับ กองทุนน้ำมันจะรับส่วนต่างไว้ก่อน
         แล้วราคาขายปลีกจะถูกปรับเป็นขั้นเมื่อแรงกดดันสะสมพอ แรงกดดันคิดจากต้นทุนที่เปลี่ยนไปตั้งแต่ปรับครั้งล่าสุด รวมกับภาระที่กองทุนอุดหนุนอยู่ เว็บนี้จึงบอก "ทิศทางที่น่าจะปรับ" ได้ดีกว่า "วันที่จะปรับ"
         การขยับของตลาดโลกหลังวันที่ของไฟล์ สนพ. ประมาณจากตลาดนิวยอร์ก (RBOB, ULSD) ดีเซลขึ้นกับนโยบายกองทุนน้ำมันมาก จึงคาดการณ์ได้ยากกว่า
-      </div>` +
-      sec('invest', 'เงินออมและการลงทุน', 'ทอง ค่าเงิน ตราสารหนี้ และตลาดหุ้น') +
-      signalGoldCard(d.gold) + goldCard(d.gold) +
-      rangeCard(R('gold')) + rangeCard(R('usdthb')) +
-      fxCard(d.fx) + stockCard(d.stocks) +
-      bondCard(d.bonds) + bondSpreadCard(d.bonds) + rangeCard(R('th10y')) +
-      signalMarketCard(d) + rangeCard(R('set')) +
-      sectorsCard(d.sectors) +
-      newsCard(d.news, ['gold', 'stock', 'fx'], 'ข่าวทอง หุ้น และค่าเงิน') +
-      sec('watch', 'จับตาหุ้น', 'เลือกหุ้นที่สนใจ ระบบวิเคราะห์แนวโน้ม พื้นฐาน และความเสี่ยงให้ทุกวัน') +
-      '<div class="span-12 grid" id="watchRoot"><div class="card span-12 muted">กำลังโหลดข้อมูลหุ้น…</div></div>' +
-      sec('work', 'งานและรายได้', 'การว่างงาน และงานกลุ่มไหนกำลังโตหรือหด') +
-      unemploymentCard(d.unemployment) + jobsCard(d.jobs) +
-      sec('macro', 'ภาพรวมเศรษฐกิจ', 'GDP การส่งออก นำเข้า ดุลการค้า ไทยเทียบเพื่อนบ้านและโลก') +
-      tradeCard(d.macro) + goodsCard(d.macro?.goods) + peersCard(d.macro) + peerTradeCard(d.macro) +
-      newsCard(d.news, ['econ'], 'ข่าวเศรษฐกิจและการค้า') +
-      imfCard(d.forecast?.imf) +
-      sec('accuracy', 'ความแม่นและย้อนหลัง', 'ตรวจว่าที่ระบบเคยบอก ถูกแค่ไหน') +
-      accuracyCard(d.accuracy) + '<div class="span-12 grid" id="watchBt"></div>' + archiveCard(d.archive) + '</div></div>';
+      </div>`) +
+      panel('econ',
+        head('macro', 'ภาพรวมเศรษฐกิจ', 'GDP การส่งออก นำเข้า ดุลการค้า ไทยเทียบเพื่อนบ้านและโลก') +
+        tradeCard(d.macro) + goodsCard(d.macro?.goods) + peersCard(d.macro) + peerTradeCard(d.macro) + imfCard(d.forecast?.imf) +
+        head('work', 'งานและรายได้', 'การว่างงาน และงานกลุ่มไหนกำลังโตหรือหด') +
+        unemploymentCard(d.unemployment) + jobsCard(d.jobs) +
+        newsCard(d.news, ['econ'], 'ข่าวเศรษฐกิจและการค้า')) +
+      panel('accuracy',
+        accuracyCard(d.accuracy) + '<div class="card span-12 explain" style="margin:0">ผลทดสอบคะแนนหุ้นอยู่ในแท็บหุ้น <a href="#watchBt">ดูผลทดสอบ</a></div>' + archiveCard(d.archive));
+    for (const el of keep) document.getElementById(el.id).replaceWith(el);
+    if (firstLoad) { firstLoad = false; if (location.hash.length > 1) go(location.hash); }
 
     renderWallet(d);
     nongUpdate(d);
     loadWatch();
-    updateColAll();
     const tr = d.macro?.trade;
     if (tr && $('#tradeChart')) {
       const rows = tr.rows.slice(-24), pt = (k) => rows.map((r) => ({ date: r.date, value: r[k] / 1000 }));
@@ -1291,7 +1294,7 @@ async function load(manual = false) {
     }
     // ตารางกว้างเลื่อนซ้าย-ขวาได้ภายในการ์ด ไม่ทำให้ทั้งหน้ากว้างเกินจอมือถือ
     document.querySelectorAll('#app table').forEach((t) => {
-      if (t.parentElement.classList.contains('tbl-wrap') || t.parentElement.style.overflowX) return;
+      if (t.closest('#watchRoot, #watchBt') || t.parentElement.classList.contains('tbl-wrap') || t.parentElement.style.overflowX) return;
       const w = document.createElement('div'); w.className = 'tbl-wrap';
       t.replaceWith(w); w.appendChild(t);
     });
@@ -1348,8 +1351,8 @@ const NONG_KEY = 'thai-price-nong-v1';
 const nong = { msgs: [], i: 0, timer: null, hideT: null, d: null };
 const nongState = () => { try { return JSON.parse(localStorage.getItem(NONG_KEY)) || {}; } catch { return {}; } };
 const nongSave = (o) => { try { localStorage.setItem(NONG_KEY, JSON.stringify({ ...nongState(), ...o })); } catch {} };
-const NONG_SEC = { 'น้ำมัน': '#cost', 'คาดการณ์': '#cost', 'LPG': '#cost', 'ค่าไฟ': '#cost', 'ทอง': '#invest', 'ค่าเงิน': '#invest', 'หุ้น': '#invest',
-  'กลุ่มธุรกิจ': '#invest', 'ตราสารหนี้': '#bonds', 'การค้า': '#macro', 'การว่างงาน': '#work', 'อาชีพ': '#work' };
+const NONG_SEC = { 'น้ำมัน': '#cost', 'คาดการณ์': '#cost', 'LPG': '#cost', 'ค่าไฟ': '#cost', 'ทอง': '#invest', 'ค่าเงิน': '#invest', 'หุ้น': '#market',
+  'กลุ่มธุรกิจ': '#market', 'ตราสารหนี้': '#bonds', 'การค้า': '#macro', 'การว่างงาน': '#work', 'อาชีพ': '#work' };
 const NONG_NEWS = { oil: 'น้ำมัน', gold: 'ทอง', stock: 'หุ้น', fx: 'ค่าเงิน', econ: 'เศรษฐกิจ' };
 function nongNews(d) {
   const seen = new Set();
@@ -1376,14 +1379,14 @@ function nongMessages(d) {
   // แทรกความรู้หุ้น 1 เรื่อง สุ่มเปลี่ยนทุกครั้งที่โหลด
   const tips = GLOSSARY.filter((x) => x.what.length < 140), tp = tips[Math.floor(Math.random() * tips.length)];
   if (tp) M.splice(Math.min(2, M.length), 0, { html: `รู้ไหม? <b>${esc(tp.name)}</b> คือ${esc(tp.what.replace(/^คือ/, ''))} 📚`, learn: tp.id });
-  if (!M.length) M.push({ html: 'วันนี้ยังเงียบๆ อยู่นะ ดูภาพรวมก่อนไหม 😊', href: '#top' });
+  if (!M.length) M.push({ html: 'วันนี้ยังเงียบๆ อยู่นะ ดูภาพรวมก่อนไหม 😊', href: '#today' });
   return M;
 }
 function nongSay(k) {
   const b = $('#nongBubble'), m = nong.msgs[k % nong.msgs.length];
   if (!m || !$('#nongPanel').hidden) return;
   b.innerHTML = `<span class="who">น้องบอกว่า</span>${m.html}`;
-  b.onclick = () => { if (m.learn) nongOpen('learn', m.learn); else if (m.link) window.open(m.link, '_blank', 'noopener'); else if (m.href) { document.querySelector(m.href)?.scrollIntoView({ behavior: 'smooth' }); } else nongOpen(); b.classList.remove('show'); };
+  b.onclick = () => { if (m.learn) nongOpen('learn', m.learn); else if (m.link) window.open(m.link, '_blank', 'noopener'); else if (m.href) go(m.href, true); else nongOpen(); b.classList.remove('show'); };
   b.classList.add('show');
   clearTimeout(nong.hideT); nong.hideT = setTimeout(() => b.classList.remove('show'), 10000);
 }
@@ -1624,6 +1627,7 @@ async function loadWatch() {
     if (!W.loading) W.loading = fetch(`stocks.json?t=${Date.now()}`, { cache: 'no-store' }).then((r) => r.ok ? r.json() : null);
     const sum = await W.loading; W.loading = null;
     if (!sum) { $('#watchRoot').innerHTML = '<div class="card span-12 muted">ยังไม่มีข้อมูลหุ้น ระบบจะเริ่มดึงในรอบอัปเดตถัดไป</div>'; return; }
+    if (W.sum?.updated === sum.updated && $('#wScan')) { watchSummary(); return; } // ข้อมูลชุดเดิม ไม่ต้องวาดใหม่
     W.sum = sum; W.by = Object.fromEntries(sum.list.map((x) => [x.s, x]));
     // หุ้นที่เคยกดขอเพิ่ม: ถ้ามีข้อมูลแล้วให้เข้ารายการจับตาเอง
     try {
@@ -1634,7 +1638,9 @@ async function loadWatch() {
         localStorage.setItem(WATCH_KEY + '-pending', JSON.stringify(pd.filter((q) => !found.some((x) => x.s === q || x.s === q + '.BK'))));
       }
     } catch {}
-    renderWatch(); renderWatchBt();
+    const first = !W.ready, cards = renderWatch(); W.ready = true; renderWatchBt();
+    // เปิดจากลิงก์ที่ชี้หุ้นหรือผลทดสอบ: รอการ์ดขึ้นครบก่อนแล้วค่อยเลื่อนไป
+    if (first && /^#(w-|watchBt)/.test(location.hash)) { await cards; go(location.hash); }
   } catch (e) { $('#watchRoot').innerHTML = `<div class="card span-12 err">โหลดข้อมูลหุ้นไม่สำเร็จ: ${esc(e.message)}</div>`; }
 }
 async function stockDetail(sym) {
@@ -1661,9 +1667,10 @@ function renderWatch() {
     </section>
     ${syms.map((s) => `<section class="card span-6" id="w-${esc(s)}"><div class="muted">กำลังโหลด ${esc(symShort(s))}…</div></section>`).join('')}
     <section class="card span-12" id="wScan"></section>`;
-  for (const s of syms) renderStockCard(s);
+  const cards = Promise.all(syms.map(renderStockCard));
   renderScan();
   watchSummary();
+  return cards;
 }
 function addWatch(raw) {
   const q = raw.trim().toUpperCase(); if (!q) return;
@@ -1877,23 +1884,30 @@ document.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'wInput') addWatch(e.target.value); });
 
-// ---------- หุบ/กางหมวด ----------
-const COL_KEY = 'thai-price-collapsed-v1';
-const colState = () => { try { return JSON.parse(localStorage.getItem(COL_KEY)) || {}; } catch { return {}; } };
-// ค่าเริ่มต้น: หุบทุกหมวด ให้เห็นภาพรวมก่อน
-const secCollapsed = (id) => colState()[id] ?? true;
-function setCollapsed(id, col) {
-  const st = colState(); st[id] = col; try { localStorage.setItem(COL_KEY, JSON.stringify(st)); } catch {}
-  const el = document.querySelector(`.section[data-sec="${id}"]`); if (!el) return;
-  el.classList.toggle('collapsed', col);
-  el.querySelector('.sec-toggle')?.setAttribute('aria-expanded', String(!col));
-  if (!col) requestAnimationFrame(() => charts.forEach((c) => c())); // กราฟที่ซ่อนอยู่วาดใหม่ตามความกว้างจริง
-  updateColAll();
+// ---------- แท็บเนื้อหา ----------
+// เปิดเว็บมาเจอแท็บหุ้นเสมอ เว้นแต่ลิงก์ระบุแท็บหรือหัวข้ออื่น (#cost, #bonds, #w-PTT.BK) ลิงก์แบบเดิมยังใช้ได้
+function showTab(id) {
+  const changed = id !== curTab; curTab = id;
+  document.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== id; });
+  document.querySelectorAll('.topnav a').forEach((a) => {
+    const on = a.id === 't-' + id; a.setAttribute('aria-selected', String(on)); a.tabIndex = on ? 0 : -1;
+    if (on) { const n = a.parentElement; n.scrollTo({ left: a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2, behavior: 'instant' }); }
+  });
+  if (changed) requestAnimationFrame(() => charts.forEach((c) => { if (c.el?.clientWidth) c(); })); // กราฟที่ซ่อนอยู่วาดใหม่ตามความกว้างจริง
 }
-function updateColAll() {
-  const b = $('#colAll'); if (!b) return;
-  const anyOpen = [...document.querySelectorAll('.section')].some((x) => !x.classList.contains('collapsed'));
-  b.textContent = anyOpen ? 'หุบทุกหมวด' : 'กางทุกหมวด'; b.dataset.mode = anyOpen ? 'close' : 'open';
+// ไปยังแท็บ หรือหัวข้อที่อยู่ในแท็บไหนก็ได้
+function go(hash, push = false) {
+  let key = hash.replace(/^#/, ''); try { key = decodeURIComponent(key); } catch {}
+  key = TAB_ALIAS[key] || key;
+  const isTab = TABS.includes(key), el = isTab ? null : document.getElementById(key);
+  const id = isTab ? key : el?.closest('[data-panel]')?.dataset.panel;
+  if (!id) return false;
+  showTab(id);
+  if (push && location.hash !== '#' + key) history.pushState(null, '', '#' + key);
+  const top = $('header').offsetTop + $('header').offsetHeight;
+  if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+  else if (scrollY > top) scrollTo({ top, behavior: 'instant' });
+  return true;
 }
 function secSummary(id, d) {
   const S = d.summary || [], icon = (it) => `<span class="si ${it.dir === 0 ? '' : (it.dir > 0) !== !!it.cost ? 'up' : 'down'}">${it.dir > 0 ? '▲' : it.dir < 0 ? '▼' : '●'}</span>`;
@@ -1904,18 +1918,14 @@ function secSummary(id, d) {
     const li = items.map((it) => `<li><span class="tag">${esc(it.tag)}</span>${icon(it)}${esc(it.text)}</li>`).concat(extra.map((x) => `<li>${x}</li>`));
     return li.length ? `<ul class="sum-list">${li.join('')}</ul>` : '';
   };
-  const hint = '<div class="sum-hint">กดหัวข้อเพื่อดูรายละเอียด</div>';
-  if (id === 'cost') return list(['น้ำมัน', 'คาดการณ์', 'LPG', 'ค่าไฟ'], [], (it) => !isGoldF(it)) + hint;
-  if (id === 'invest') return list(['ทอง', 'คาดการณ์', 'ค่าเงิน', 'หุ้น', 'ตราสารหนี้', 'กลุ่มธุรกิจ'], [], (it) => it.tag !== 'คาดการณ์' || isGoldF(it)) + hint;
+  if (id === 'cost') return list(['น้ำมัน', 'คาดการณ์', 'LPG', 'ค่าไฟ'], [], (it) => !isGoldF(it));
+  if (id === 'invest') return list(['ทอง', 'คาดการณ์', 'ค่าเงิน', 'ตราสารหนี้'], [], (it) => it.tag !== 'คาดการณ์' || isGoldF(it));
+  if (id === 'market') return list(['หุ้น', 'กลุ่มธุรกิจ']);
   if (id === 'watch') return '<div class="muted">กำลังโหลดหุ้นที่จับตา…</div>';
-  if (id === 'work') return list(['การว่างงาน', 'อาชีพ']) + hint;
+  if (id === 'work') return list(['การว่างงาน', 'อาชีพ']);
   if (id === 'macro') {
     const imf = (d.macro?.insights || []).find((x) => /^IMF คาด/.test(x)), g = d.macro?.goods?.insights?.[0];
-    return list(['การค้า'], [imf, g].filter(Boolean).map((x) => `<span class="tag">เศรษฐกิจ</span>${esc(x)}`)) + hint;
-  }
-  if (id === 'accuracy') {
-    const rows = (d.accuracy || []).filter((r) => r.rate != null).slice(0, 4);
-    return (rows.length ? `<ul class="sum-list">${rows.map((r) => `<li><span class="tag">${esc(r.topic)}</span>${esc(r.what)} <b>${Math.round(r.rate * 100)}%</b> <span class="muted">(${r.n} ครั้ง)</span></li>`).join('')}</ul>` : '') + hint;
+    return list(['การค้า'], [imf, g].filter(Boolean).map((x) => `<span class="tag">เศรษฐกิจ</span>${esc(x)}`));
   }
   return '';
 }
@@ -1924,22 +1934,22 @@ function watchSummary() {
   const el = $('#sum-watch'); if (!el || !W.sum) return;
   const syms = wSyms().filter((s) => W.by[s]);
   el.innerHTML = syms.length ? `<ul class="sum-list">${syms.map((s) => { const x = W.by[s];
-    return `<li><span class="tag">${esc(symShort(s))}</span>${money(x.px, x.cur)} ${pctS(x.chg, 2)} · <b class="${['both', 'long', 'short'].includes(x.v) ? 'up' : x.v === 'caution' ? 'down' : ''}">${VERDICT[x.v][0]}</b>${x.buyHi != null ? ` · ${x.zoneBasis === 'value' ? 'ซื้อระยะยาว' : 'แนวรับหลัก'} ≤ ${money(x.buyHi, x.cur)}${zoneNote(x.zone, x.zoneBasis, x.v)}` : ''}</li>`; }).join('')}</ul><div class="sum-hint">กดหัวข้อเพื่อดูรายละเอียดและเพิ่ม/ลบหุ้น</div>`
-    : '<div class="muted">ยังไม่มีหุ้นที่จับตา กดหัวข้อเพื่อเพิ่ม</div>';
+    return `<li><span class="tag">${esc(symShort(s))}</span>${money(x.px, x.cur)} ${pctS(x.chg, 2)} · <b class="${['both', 'long', 'short'].includes(x.v) ? 'up' : x.v === 'caution' ? 'down' : ''}">${VERDICT[x.v][0]}</b>${x.buyHi != null ? ` · ${x.zoneBasis === 'value' ? 'ซื้อระยะยาว' : 'แนวรับหลัก'} ≤ ${money(x.buyHi, x.cur)}${zoneNote(x.zone, x.zoneBasis, x.v)}` : ''}</li>`; }).join('')}</ul>`
+    : '<div class="muted">ยังไม่มีหุ้นที่จับตา เพิ่มได้ในแท็บหุ้น</div>';
 }
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-sectoggle]');
-  if (t) { const id = t.dataset.sectoggle; setCollapsed(id, !document.querySelector(`.section[data-sec="${id}"]`).classList.contains('collapsed')); return; }
-  const sm = e.target.closest('.sec-sum'); if (sm && !e.target.closest('a,button')) { setCollapsed(sm.closest('.section').dataset.sec, false); return; }
-  if (e.target.closest('#colAll')) { const close = $('#colAll').dataset.mode === 'close'; document.querySelectorAll('.section').forEach((x) => setCollapsed(x.dataset.sec, close)); return; }
-  // ลิงก์ที่พาไปยังเนื้อหาในหมวดที่หุบอยู่: กางหมวดนั้นก่อน
-  const a = e.target.closest('a[href^="#"]');
-  if (a && a.getAttribute('href').length > 1) {
-    const target = document.getElementById(a.getAttribute('href').slice(1));
-    const sec = target?.closest('.section.collapsed');
-    if (sec && !target.classList.contains('section-title')) setCollapsed(sec.dataset.sec, false);
-  }
+  const a = e.target.closest('a[href^="#"]'), h = a?.getAttribute('href');
+  if (!a || h.length < 2 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  if (go(h, true)) e.preventDefault();
 }, true);
+$('.topnav').addEventListener('keydown', (e) => {
+  const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key], end = { Home: 0, End: TABS.length - 1 }[e.key];
+  if (k == null && end == null) return;
+  e.preventDefault();
+  const id = TABS[end ?? (TABS.indexOf(curTab) + k + TABS.length) % TABS.length];
+  go('#' + id, true); $('#t-' + id).focus({ preventScroll: true });
+});
+addEventListener('popstate', () => go(location.hash.length > 1 ? location.hash : '#stocks'));
 
 async function liveGold() {
   const s = lastData?.gold?.signal;
@@ -1959,21 +1969,14 @@ async function liveGold() {
 }
 setInterval(liveGold, 60 * 1000);
 $('#refresh').onclick = () => load(true);
-// ไฮไลต์เมนูตามหมวดที่กำลังอ่าน
-addEventListener('scroll', () => {
-  const ids = ['top', 'wallet', 'cost', 'invest', 'watch', 'bonds', 'work', 'macro', 'accuracy', 'cheer'];
-  // เลือกหมวดที่หัวข้อเลื่อนผ่านขอบบนมาล่าสุด (ใกล้ขอบบนที่สุด) ไม่ขึ้นกับลำดับในรายการ
-  let cur = 'top', best = -Infinity;
-  for (const id of ids) { const el = document.getElementById(id); if (!el) continue; const y = el.getBoundingClientRect().top; if (y < 90 && y > best) { best = y; cur = id; } }
-  const ch = document.getElementById('cheer'); if (ch && ch.getBoundingClientRect().top < innerHeight * 0.5) cur = 'cheer';
-  document.querySelectorAll('.topnav a').forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
-}, { passive: true });
 // สำรองสำหรับเบราว์เซอร์ที่ไม่มี ResizeObserver และ Safari ที่บอกขนาดใหม่ช้าหลังหมุนจอ
 let rt; const redrawAll = () => { clearTimeout(rt); rt = setTimeout(() => requestAnimationFrame(() => charts.forEach((c) => c())), 250); };
 addEventListener('resize', redrawAll);
 addEventListener('orientationchange', redrawAll);
 screen.orientation?.addEventListener?.('change', redrawAll);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => charts.forEach((c) => c()));
+if (location.hash.length > 1) go(location.hash);
+showTab(curTab);
 load();
 setInterval(load, 5 * 60 * 1000);
 </script>
