@@ -311,6 +311,11 @@
   .sum-list .si { font-size: 11px; color: var(--text-muted); } .sum-list .si.up { color: var(--good); } .sum-list .si.down { color: var(--critical); }
   .w-more { margin-top: 8px; font-size: 13px; }
   .w-card.compact .w-detail { display: none; }
+  /* การ์ดที่ขยายใช้เต็มความกว้าง การ์ดถัดไปเลื่อนมาเติมช่องว่างข้างการ์ดเล็ก */
+  #watchRoot { grid-auto-flow: row dense; }
+  .w-card:not(.compact) { grid-column: 1 / -1; }
+  .w-head .px { margin-left: auto; }
+  @media (min-width: 861px) { .w-card:not(.compact) .kv { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
   .nong-tabs { display: flex; gap: 6px; padding: 8px 14px 0; }
   .nong-tabs button { flex: 1; font-size: 13px; padding: 6px 8px; border-radius: 999px; border: 1px solid var(--grid); background: none; color: var(--text-secondary); cursor: pointer; }
   .nong-tabs button[aria-selected="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
@@ -1760,7 +1765,7 @@ async function renderStockCard(sym) {
     { name: 'ราคา', color: '--series-1', points: pts(C.c) },
     { name: 'เฉลี่ย 50 วัน', color: '--series-2', points: pts(C.sma50) },
     { name: 'เฉลี่ย 200 วัน', color: '--series-3', points: pts(C.sma200) },
-  ], { height: 170, xLabel: thMonth, label: `ราคา ${symShort(d.s)} 1 ปี` });
+  ], { height: 220, xLabel: thMonth, label: `ราคา ${symShort(d.s)} 1 ปี` });
 }
 
 // "✓ ถึงแล้ว" ใช้เฉพาะโซนที่มาจากมูลค่าประเมิน และหุ้นไม่มีสัญญาณเตือนร้ายแรง
@@ -1816,7 +1821,10 @@ document.addEventListener('click', (e) => {
   const s = b.dataset.wopen, el = document.getElementById('w-' + s), open = !W.open.has(s);
   open ? W.open.add(s) : W.open.delete(s);
   el.classList.toggle('compact', !open); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'ย่อ ▴' : 'ดูรายละเอียด ▾';
-  if (open) requestAnimationFrame(() => charts.forEach((c) => c()));
+  // ขยายหรือย่อแล้วการ์ดอาจย้ายแถว เลื่อนตามให้หัวการ์ดอยู่ในจอเสมอ
+  const y = el.getBoundingClientRect().top;
+  if (y < 56 || y > innerHeight * 0.4) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (open) requestAnimationFrame(() => charts.forEach((c) => { if (el.contains(c.el)) c(); }));
 });
 function renderScan() {
   const el = $('#wScan'); if (!el || !W.sum) return;
